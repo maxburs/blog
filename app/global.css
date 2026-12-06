@@ -1,5 +1,3 @@
-@layer reset, default-style;
-
 :root {
   font-family: var(--merriweather), Georgia, serif;
   line-height: 1.7;
