@@ -16,6 +16,12 @@ export default function Document(props: { children: JSX.Element }) {
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="author" content="Maxwell Burson" />
+        {/* Must come before any stylesheet: layers rank by where their names
+            first appear, and later ones win. An imported CSS file can't do
+            this: in dev, Solid's Vite plugin adds route and component CSS,
+            which uses `@layer layout`, before CSS imported here or in
+            `app.tsx`. */}
+        <style>@layer reset, page-layout, default-style, layout;</style>
         <link
           rel="preload"
           href={merriweather400}

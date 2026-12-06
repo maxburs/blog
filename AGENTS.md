@@ -6,7 +6,7 @@ Max Burson's blog: Markdown posts in `_posts/`, rendered with Solid 2 and Solid 
 
 - Commands: `yarn dev`, `yarn build`, `yarn typecheck`, `yarn lint`, `yarn format`. Run `yarn typecheck`, `yarn lint` and `yarn format` after editing code.
 - Netlify serves `dist/client` as static files, with no server in production. Load posts from `app/posts.ts`. Never use server functions or Node `fs` in `app/` or `components/`; that code also runs in the browser.
-- Start every stylesheet that uses `@layer` with `@layer reset, page-layout, default-style, layout;`, so layer priority doesn't depend on which CSS file loads first.
+- CSS layer priority is set once, by the inline `<style>` at the top of `<head>` in `app/document.tsx`. Add any new layer to that list; a layer missing from it gets its priority from whichever stylesheet loads first, which differs between dev and production.
 
 <!-- Verbatim from https://docs.solidjs.com/guides/ai-tools#rules-to-paste-into-an-instructions-file up to "Tooling:", which is adapted for this repo. -->
 
